@@ -1,7 +1,8 @@
 name: willhaben-rent-watch
+
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -11,28 +12,35 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 360
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-          cache: pip
+
       - run: pip install -r requirements.txt
+
       - name: Restore state
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: state.json
           key: state-${{ github.run_id }}
-          restore-keys: state-
+          restore-keys: |
+            state-
+
       - name: Run watcher
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          WATCH_URLS: ${{ vars.WATCH_URLS }}
-          MAX_PRICE: ${{ vars.MAX_PRICE }}
-          MIN_AREA: ${{ vars.MIN_AREA }}
-          POSTCODES: ${{ vars.POSTCODES }}
-          ERROR_ALERT_AFTER: ${{ vars.ERROR_ALERT_AFTER }}
-          NOTIFY_EXISTING_ON_FIRST_RUN: ${{ vars.NOTIFY_EXISTING_ON_FIRST_RUN }}
+          LOOP_SECONDS: "300"
+          MAX_RUNTIME_SECONDS: "21000"
+          MAX_PRICE: "1000"
+          MIN_AREA: "50"
+          MAX_DISTANCE_KM: "2"
+          STOP_NAME: "Hirschstetten Ort"
+          STOP_LAT: "48.2327"
+          STOP_LON: "16.4692"
+          NOTIFY_EXISTING_ON_FIRST_RUN: "0"
         run: python watch.py
