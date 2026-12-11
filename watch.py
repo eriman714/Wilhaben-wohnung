@@ -34,7 +34,7 @@ WATCH_URLS = [u.strip() for u in env("WATCH_URLS", DEFAULT_URL).split(",") if u.
 ERROR_ALERT_AFTER = int(env("ERROR_ALERT_AFTER", "3"))
 LOOP_SECONDS = int(env("LOOP_SECONDS", "0"))
 NOTIFY_EXISTING = env("NOTIFY_EXISTING_ON_FIRST_RUN", "0") == "1"
-MAX_PRICE = float(env("MAX_PRICE", "800"))
+MAX_PRICE = float(env("MAX_PRICE", "900"))
 MIN_AREA = float(env("MIN_AREA", "50"))
 POSTCODES = [p.strip() for p in env("POSTCODES", "1220").split("|") if p.strip()]
 DISTRICT_WORDS = [w.strip().lower() for w in env(
