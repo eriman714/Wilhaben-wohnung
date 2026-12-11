@@ -17,7 +17,7 @@ STATE_FILE = os.environ.get("STATE_FILE", "state.json")
 BASE = "https://www.willhaben.at"
 DEFAULT_URL = (
     BASE + "/iad/immobilien/mietwohnungen/mietwohnung-angebote"
-    "?areaId=900&PRICE_TO=800&ESTATE_SIZE%2FLIVING_AREA_FROM=50&sort=1&rows=200"
+    "?areaId=900&PRICE_TO=900&ESTATE_SIZE%2FLIVING_AREA_FROM=50&sort=1&rows=200"
 )
 VIENNA_TZ = ZoneInfo("Europe/Vienna")
 MODE = "rent"
